@@ -2,7 +2,7 @@
   "name": "vitivinicola-portfolio-v2",
   "version": "2.0.0",
   "private": true,
-  "description": "Digitalización de procesos vitivinícolas: administración de escritorio y simulador web de tablet. Versión de demostración con datos ficticios.",
+  "description": "Digitalización de procesos vitivinícolas: plataforma administrativa y aplicación de tablet para planillas de producción de servicios de embotellado.",
   "type": "module",
   "engines": {
     "node": ">=20"
