@@ -1,0 +1,16 @@
+<header class="head"><div><h1>Módulos de producción</h1><p class="muted">Cada módulo es una unidad móvil con su propia cuenta en la tablet y sus propias planillas.</p></div></header>
+<div class="mods">
+{{#each modulos}}
+  <article class="card mod">
+    <header class="mod__h"><h2>{{nombre}}</h2><span class="chip {{#if activo}}chip--ok{{else}}chip--info{{/if}}">{{#if activo}}En actividad{{else}}Sin actividad reciente{{/if}}</span></header>
+    <dl class="dl">
+      <div><dt>Unidad móvil</dt><dd>Móvil {{movil}}</dd></div>
+      <div><dt>Planillas</dt><dd class="num">{{num total}}</dd></div>
+      <div><dt>Botellas (30 días)</dt><dd class="num">{{num botellas30}}</dd></div>
+      <div><dt>Última planilla</dt><dd>{{fecha ultima}}</dd></div>
+    </dl>
+    <p class="muted mod__b">{{#if bodegas.length}}Bodegas: {{#each bodegas}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}{{else}}Sin bodegas en los últimos 30 días.{{/if}}</p>
+    <footer class="mod__f">{{#if pendientes}}<span class="chip chip--warn">{{pendientes}} pendiente{{#unless (eq pendientes 1)}}s{{/unless}}</span>{{/if}}<a class="btn btn--ghost btn--sm" href="/planillas?modulo={{n}}">Ver planillas {{icon "derecha" 16}}</a></footer>
+  </article>
+{{/each}}
+</div>

@@ -1,0 +1,19 @@
+<main class="login">
+  <section class="login__brand">
+    <span class="side__mark side__mark--lg">A</span>
+    <h1>Digitalización de procesos vitivinícolas</h1>
+    <p>Las planillas que los operarios completan en la tablet llegan acá para revisarlas, descargarlas y consultar su historial.</p>
+    <p class="login__demo">Versión de demostración. Todos los datos son ficticios.</p>
+  </section>
+  <section class="login__form">
+    <form method="post" action="/login" class="card" novalidate>
+      <h2>Ingreso a administración</h2>
+      {{#if error}}<p class="alert" role="alert">Usuario o contraseña incorrectos.</p>{{/if}}
+      <label class="field"><span>Usuario</span><input type="text" name="usuario" value="admin" autocomplete="username" required></label>
+      <label class="field"><span>Contraseña</span><input type="password" name="password" value="demo1234" autocomplete="current-password" required></label>
+      <button class="btn btn--lg" type="submit">Ingresar</button>
+      <p class="muted login__hint">Credenciales de demostración ya cargadas. En la tablet se ingresa con modulo1 a modulo5 y la misma contraseña.</p>
+      <a class="btn btn--ghost" href="{{tablet}}">{{icon "tablet"}} Ir a la tablet de operario</a>
+    </form>
+  </section>
+</main>

@@ -1,0 +1,9 @@
+<header class="head"><div><h1>Historial</h1><p class="muted">Producción acumulada por mes y por bodega, y registro de sincronización de las tablets.</p></div></header>
+<div class="grid grid--2">
+  <section class="card"><h2>Por mes</h2><div class="tablewrap tablewrap--flat"><table class="table"><thead><tr><th>Mes</th><th class="r">Planillas</th><th class="r">Botellas</th><th class="r">Horas</th></tr></thead>
+    <tbody>{{#each h.meses}}<tr><td>{{mes mes}}</td><td class="r">{{planillas}}</td><td class="r">{{num botellas}}</td><td class="r">{{num horas}}</td></tr>{{/each}}</tbody></table></div></section>
+  <section class="card"><h2>Sincronización de tablets</h2>
+    <ul class="list">{{#each eventos}}<li><a href="/planillas/{{planilla}}"><strong>{{planilla}} · Módulo {{modulo}}</strong><span class="muted">{{fechaHora fecha}}</span></a><span class="chip chip--ok">{{evento}}</span></li>{{/each}}</ul></section>
+</div>
+<section class="card"><h2>Por bodega</h2><div class="tablewrap tablewrap--flat"><table class="table"><thead><tr><th>Bodega</th><th>Varietales</th><th class="r">Planillas</th><th class="r">Botellas</th><th>Última planilla</th><th><span class="sr">Ver</span></th></tr></thead>
+  <tbody>{{#each h.bodegas}}<tr><td><strong>{{nombre}}</strong></td><td class="muted">{{varietales}}</td><td class="r">{{planillas}}</td><td class="r">{{num botellas}}</td><td>{{fecha ultima}}</td><td class="acts"><a class="btn btn--quiet btn--sm" href="/planillas?bodega={{nombre}}">Ver planillas</a></td></tr>{{/each}}</tbody></table></div></section>

@@ -1,0 +1,78 @@
+<section class="sec" id="general"><h2>Información general</h2>
+  <dl class="dl dl--4">
+    <div><dt>Cliente / bodega</dt><dd>{{p.encabezado.cliente}}</dd></div>
+    <div><dt>Lugar de embotellado</dt><dd>{{p.encabezado.lugar}}</dd></div>
+    <div><dt>Fecha</dt><dd>{{fecha p.fecha}}</dd></div>
+    <div><dt>Unidad móvil</dt><dd>Móvil {{p.encabezado.movil}} · Módulo {{p.modulo}}</dd></div>
+    <div><dt>Horario de ingreso</dt><dd class="num">{{p.encabezado.horarioLlegada}}</dd></div>
+    <div><dt>Horario de salida</dt><dd class="num">{{p.encabezado.horarioSalida}}</dd></div>
+    <div><dt>Duración del servicio</dt><dd class="num">{{t.horas}} h</dd></div>
+    <div><dt>Responsable de maquinaria</dt><dd>{{p.encabezado.responsable}}</dd></div>
+  </dl>
+</section>
+
+<section class="sec" id="produccion"><h2>Producción</h2>
+  <div class="tablewrap tablewrap--flat"><table class="table"><thead><tr><th>Servicio</th><th>Varietal</th><th>Tanque</th><th>Terceros</th><th>Tipo de botella</th><th class="r">Botellas</th><th class="r">Bag in box</th></tr></thead>
+    <tbody>{{#each p.produccion.filas}}<tr><td>{{servicio}}</td><td>{{varietal}}</td><td>{{tanque}}</td><td>{{terceros}}</td><td>{{tipoBotella}}</td><td class="r">{{num botellas}}</td><td class="r">{{num bib}}</td></tr>{{/each}}</tbody>
+    <tfoot><tr><td colspan="5">Total de botellas y bag in box</td><td class="r">{{num t.botellas}}</td><td class="r">{{num t.bib}}</td></tr></tfoot></table></div>
+  <h3>Control de producción diaria</h3>
+  <div class="tablewrap tablewrap--flat"><table class="table"><thead><tr><th>Varietal</th><th>Servicio</th><th class="r">Botellas</th><th class="r">Por caja</th><th class="r">Cajas</th><th class="r">Bag in box</th><th>Almacenamiento</th></tr></thead>
+    <tbody>{{#each p.controlProduccionDiaria.filas}}<tr><td>{{varietal}}</td><td>{{servicio}}</td><td class="r">{{num botellas}}</td><td class="r">x {{porCaja}}</td><td class="r">{{num cajas}}</td><td class="r">{{num bib}}</td><td>{{almacenamiento}}</td></tr>{{/each}}</tbody>
+    <tfoot><tr><td colspan="4">Total de cajas</td><td class="r">{{num t.cajas}}</td><td colspan="2"></td></tr></tfoot></table></div>
+</section>
+
+<section class="sec" id="filtrado"><h2>Filtración</h2>
+  <div class="tablewrap tablewrap--flat"><table class="table"><thead><tr><th>Armado</th><th>Tipo de placas</th><th>Estado</th><th class="r">Cantidad</th></tr></thead>
+    <tbody>{{#each p.filtrado.placas}}<tr><td>{{armado}} armado</td><td>{{tipo}}</td><td>{{estado}}</td><td class="r">{{cantidad}}</td></tr>{{/each}}</tbody>
+    <tfoot><tr><td colspan="3">Total de placas</td><td class="r">{{t.placas}}</td></tr></tfoot></table></div>
+  <dl class="dl dl--4"><div><dt>Tipo de cartucho</dt><dd>{{dash p.filtrado.cartucho.tipo}}</dd></div><div><dt>Cantidad de cartuchos</dt><dd class="num">{{dash p.filtrado.cartucho.cantidad}}</dd></div></dl>
+</section>
+
+<section class="sec" id="desinfeccion"><h2>Desinfección</h2>
+  <div class="tablewrap tablewrap--flat"><table class="table"><thead><tr><th>Proceso</th><th>Hora de inicio</th><th>Hora de finalizado</th></tr></thead>
+    <tbody>{{#each p.desinfeccion.procesos}}<tr><td>{{key}}</td><td class="num">{{inicio}}</td><td class="num">{{fin}}</td></tr>{{/each}}</tbody></table></div>
+  <dl class="dl dl--4"><div><dt>Empleado responsable</dt><dd>{{dash p.desinfeccion.empleado}}</dd></div></dl>
+</section>
+
+<section class="sec" id="controles"><h2>Controles enológicos</h2>
+  <h3>Control de vidrio · PCC1</h3>
+  <div class="tablewrap tablewrap--flat"><table class="table"><thead><tr><th>Tipo de vino</th><th>Trazabilidad</th><th class="r">Botellas</th><th>Vidrio conforme</th></tr></thead>
+    <tbody>{{#each p.controlEnologico.pcc1}}<tr><td>{{tipoVino}}</td><td class="num">{{trazabilidad}}</td><td class="r">{{num botellas}}</td><td>{{#if (eq vidrioOk "SI")}}<span class="chip chip--ok">Sí</span>{{else}}<span class="chip chip--bad">No</span>{{/if}}</td></tr>{{/each}}</tbody></table></div>
+  <h3>Control de presión · PCC2</h3>
+  <div class="tablewrap tablewrap--flat"><table class="table"><thead><tr><th>Tipo de vino</th><th class="r">Temp. °C</th><th class="r">O₂ ppm</th><th class="r">Vacío kg/cm²</th><th class="r">Torque</th><th>Tapón</th><th class="r">Espacio mm</th><th class="r">Vol. cm³</th></tr></thead>
+    <tbody>{{#each p.controlEnologico.pcc2}}<tr><td>{{tipoVino}}</td><td class="r">{{temp}}</td><td class="r">{{o2}}</td><td class="r">{{vacio}}</td><td class="r">{{torque}}</td><td>{{tapon}}</td><td class="r">{{espacio}}</td><td class="r">{{vol}}</td></tr>{{/each}}</tbody></table></div>
+</section>
+
+<section class="sec" id="insumos"><h2>Gastos de insumos</h2>
+  <div class="tablewrap tablewrap--flat"><table class="table table--compact"><thead><tr><th>Insumo</th><th>Unidad</th><th class="r">Cantidad</th></tr></thead>
+    <tbody>{{#each insumosFilas}}<tr><td>{{nombre}}</td><td>{{unidad}}</td><td class="r">{{cantidad}}</td></tr>{{/each}}</tbody></table></div>
+  <dl class="dl"><div><dt>Observaciones</dt><dd>{{dash p.insumos.observaciones}}</dd></div></dl>
+  <h3>Traslado</h3>
+  <dl class="dl dl--4"><div><dt>Quién traslada</dt><dd>{{dash p.traslado.conductor}}</dd></div><div><dt>Kilómetros realizados</dt><dd class="num">{{dash p.traslado.km}} km</dd></div><div><dt>Cantidad de personas</dt><dd class="num">{{dash p.traslado.personas}}</dd></div></dl>
+</section>
+
+<section class="sec" id="personal"><h2>Personal y horas</h2>
+  <h3>Personal contratado</h3>
+  <div class="tablewrap tablewrap--flat"><table class="table"><thead><tr><th>Turno</th><th>Proveedor</th><th>Cargo</th><th class="r">Cantidad</th><th>Ingreso</th><th>Salida</th><th class="r">Horas</th></tr></thead>
+    <tbody>{{#each p.personalContratado.filas}}<tr><td>{{turno}}</td><td>{{proveedor}}</td><td>{{cargo}}</td><td class="r">{{cantidad}}</td><td class="num">{{ingreso}}</td><td class="num">{{salida}}</td><td class="r">{{horas}}</td></tr>{{/each}}</tbody>
+    <tfoot><tr><td colspan="6">Total de horas 1° turno</td><td class="r">{{t.horasContratado1}}</td></tr><tr><td colspan="6">Total de horas 2° turno</td><td class="r">{{t.horasContratado2}}</td></tr></tfoot></table></div>
+  <h3>Horas extras del personal</h3>
+  {{#if p.horasExtras.filas.length}}<div class="tablewrap tablewrap--flat"><table class="table"><thead><tr><th>N° de empleado</th><th>Empleado</th><th class="r">Hs 50%</th><th class="r">Hs 100%</th><th class="r">Sábados</th><th class="r">Sábados + 4 hs</th></tr></thead>
+    <tbody>{{#each p.horasExtras.filas}}<tr><td class="num">{{nEmpleado}}</td><td>{{empleado}}</td><td class="r">{{hs50}}</td><td class="r">{{hs100}}</td><td class="r">{{sabados}}</td><td class="r">{{sabados4}}</td></tr>{{/each}}</tbody></table></div>{{else}}<p class="empty">Sin horas extras registradas.</p>{{/if}}
+  <h3>Personal que trabajó</h3>
+  <ul class="tags">{{#each p.personalDec.filas}}<li>{{empleado}}</li>{{/each}}</ul>
+</section>
+
+<section class="sec" id="tiempos"><h2>Tiempos muertos</h2>
+  {{#if p.tiemposMuertos.filas.length}}<div class="tablewrap tablewrap--flat"><table class="table"><thead><tr><th>Motivo</th><th>Detalle</th><th>Desde</th><th>Hasta</th><th class="r">Horas</th></tr></thead>
+    <tbody>{{#each p.tiemposMuertos.filas}}<tr><td>{{motivo}}</td><td>{{detalle}}</td><td class="num">{{desde}}</td><td class="num">{{hasta}}</td><td class="r">{{horas}}</td></tr>{{/each}}</tbody>
+    <tfoot><tr><td colspan="4">Total de horas</td><td class="r">{{t.horasMuertas}}</td></tr></tfoot></table></div>{{else}}<p class="empty">No se registraron tiempos muertos.</p>{{/if}}
+</section>
+
+<section class="sec sec--sign" id="firmas"><h2>Firmas</h2>
+  <div class="signs">
+    <figure class="sign"><div class="sign__box"><img src="{{p.firma.servicio.imagen}}" alt="Firma del responsable de Altos del Sur"></div><figcaption><strong>Responsable Altos del Sur</strong><span>{{p.firma.servicio.aclaracion}}</span></figcaption></figure>
+    <figure class="sign">{{#if p.firma.bodega}}<div class="sign__box"><img src="{{p.firma.bodega.imagen}}" alt="Firma de conformidad de la bodega"></div><figcaption><strong>Firma y conformidad por bodega</strong><span>{{p.firma.bodega.aclaracion}}</span></figcaption>
+      {{else}}<div class="sign__box sign__box--empty"><span>Pendiente de conformidad</span></div><figcaption><strong>Firma y conformidad por bodega</strong><span class="muted">Sin firmar</span></figcaption>{{/if}}</figure>
+  </div>
+</section>

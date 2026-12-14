@@ -1,0 +1,16 @@
+<header class="head head--detail">
+  <div>
+    <a class="back" href="/planillas">{{icon "volver" 18}} Planillas</a>
+    <h1>Planilla {{p.id}} <span class="chip chip--{{chipClase p.estado}}">{{estadoTxt p.estado}}</span></h1>
+    <p class="muted">{{p.encabezado.cliente}} · {{fecha p.fecha}} · Módulo {{p.modulo}} · {{origen p.origen}}</p>
+  </div>
+  <div class="head__acts">
+    <a class="btn btn--ghost" href="/planillas/{{p.id}}/documento" target="_blank" rel="noopener">{{icon "documento" 18}} Vista de documento</a>
+    <a class="btn btn--ghost" href="/planillas/{{p.id}}/documento?imprimir=1" target="_blank" rel="noopener">{{icon "imprimir" 18}} Imprimir</a>
+    <a class="btn" href="/planillas/{{p.id}}/pdf">{{icon "descargar" 18}} Descargar PDF</a>
+  </div>
+</header>
+<div class="detail">
+  <nav class="toc" aria-label="Secciones de la planilla"><a href="#general">Información general</a><a href="#produccion">Producción</a><a href="#filtrado">Filtración</a><a href="#desinfeccion">Desinfección</a><a href="#controles">Controles enológicos</a><a href="#insumos">Insumos</a><a href="#personal">Personal y horas</a><a href="#tiempos">Tiempos muertos</a><a href="#firmas">Firmas</a></nav>
+  <div class="detail__body">{{> planilla-body}}</div>
+</div>

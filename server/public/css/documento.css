@@ -1,0 +1,19 @@
+/* Documento descargable / imprimible de la planilla */
+.docbody { background: #ebe6e8; padding: 24px 0; }
+.sheet { width: 210mm; max-width: 100%; margin: 0 auto; background: #fff; padding: 12mm 12mm 10mm; display: grid; gap: 12px; font-size: 12.5px; }
+.sheet__head { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--wine); padding-bottom: 10px; }
+.sheet__head > div:first-child { display: flex; gap: 12px; align-items: center; }
+.sheet__head strong { font-family: var(--font-head); font-size: 1.3rem; display: block; line-height: 1.1; }
+.sheet__head small { color: var(--muted); }
+.sheet__id { text-align: right; display: grid; } .sheet__id strong { font-size: 1.5rem; color: var(--wine); }
+.sheet .sec { border: 0; padding: 0; gap: 8px; break-inside: avoid; }
+.sheet .sec > h2 { font-size: 1.1rem; padding-bottom: 4px; border-bottom: 1.5px solid var(--wine); }
+.sheet .sec > h3 { font-size: .95rem; }
+.sheet .table { font-size: 11.5px; } .sheet .table th, .sheet .table td { padding: 5px 8px; }
+.sheet .table--compact td, .sheet .table--compact th { padding: 3px 8px; }
+.sheet .dl { gap: 6px 14px; } .sheet .dl dt { font-size: .72rem; }
+.sheet .chip { padding: 0 8px; font-size: .75rem; }
+.sheet .sign__box { height: 90px; }
+.sheet__foot { color: var(--muted); font-size: .75rem; border-top: 1px solid var(--line); padding-top: 8px; text-align: center; }
+@page { size: A4; margin: 0; }
+@media print { .docbody { background: #fff; padding: 0; } .sheet { width: auto; padding: 0; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

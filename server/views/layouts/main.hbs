@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{titulo}} · Administración Altos del Sur</title>
+  <link rel="stylesheet" href="/shared/ds.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="shell">
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <aside class="side">
+    <div class="side__brand"><span class="side__mark">A</span><div><strong>Altos del Sur</strong><small>Administración</small></div></div>
+    <nav class="side__nav" aria-label="Principal">
+      <a href="/panel" {{#if (eq navActivo "panel")}}aria-current="page"{{/if}}>{{icon "panel"}} Panel</a>
+      <a href="/modulos" {{#if (eq navActivo "modulos")}}aria-current="page"{{/if}}>{{icon "modulos"}} Módulos</a>
+      <a href="/planillas" {{#if (eq navActivo "planillas")}}aria-current="page"{{/if}}>{{icon "planillas"}} Planillas</a>
+      <a href="/historial" {{#if (eq navActivo "historial")}}aria-current="page"{{/if}}>{{icon "historial"}} Historial</a>
+    </nav>
+    <div class="side__foot">
+      <a class="side__tablet" href="/app/" target="_blank" rel="noopener">{{icon "tablet"}} Abrir tablet de operario</a>
+      <form method="post" action="/salir"><button class="side__out" type="submit">{{icon "salir"}} Cerrar sesión</button></form>
+      <p class="side__demo">Versión de demostración con datos ficticios.</p>
+    </div>
+  </aside>
+  <main id="contenido" class="main">{{{body}}}</main>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

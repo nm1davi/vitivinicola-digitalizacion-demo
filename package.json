@@ -1,0 +1,27 @@
+{
+  "name": "vitivinicola-portfolio-v2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Digitalización de procesos vitivinícolas: administración de escritorio y simulador web de tablet. Versión de demostración con datos ficticios.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node scripts/seed.js",
+    "build": "npm --prefix tablet run build",
+    "setup": "npm install && npm --prefix tablet install && npm run build",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.1.0",
+    "@fontsource/barlow-semi-condensed": "^5.1.0",
+    "express": "^4.21.2",
+    "express-handlebars": "^8.0.1",
+    "express-session": "^1.18.1",
+    "handlebars": "^4.7.8",
+    "puppeteer-core": "^24.4.0"
+  }
+}

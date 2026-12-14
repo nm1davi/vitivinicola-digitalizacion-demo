@@ -1,0 +1,10 @@
+node_modules/
+_original/
+data/
+*.log
+.env
+.env.*
+dist/
+server/public/app/
+server.log
+server.err

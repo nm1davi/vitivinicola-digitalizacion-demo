@@ -1,0 +1,24 @@
+<header class="head">
+  <div><h1>Panel</h1><p class="muted">Resumen de los últimos 30 días</p></div>
+  <a class="btn" href="/planillas">{{icon "planillas"}} Ver todas las planillas</a>
+</header>
+<section class="kpis" aria-label="Indicadores">
+  <div class="kpi"><span class="kpi__l">Planillas registradas</span><strong class="num">{{num d.registradas}}</strong><span class="kpi__s">{{num d.mes}} en lo que va del mes</span></div>
+  <div class="kpi"><span class="kpi__l">Botellas en 30 días</span><strong class="num">{{num d.botellas30}}</strong><span class="kpi__s">{{num d.botellasMes}} este mes</span></div>
+  <div class="kpi"><span class="kpi__l">Módulos activos</span><strong class="num">{{d.modulos}} de {{d.modulosTotal}}</strong><span class="kpi__s">{{d.bodegas}} bodegas atendidas</span></div>
+  <div class="kpi"><span class="kpi__l">Horas de servicio</span><strong class="num">{{num d.horas30}} h</strong><span class="kpi__s">{{d.horasMuertas30}} h de tiempos muertos</span></div>
+  <div class="kpi {{#if d.pendientes}}kpi--warn{{/if}}"><span class="kpi__l">Falta conformidad de bodega</span><strong class="num">{{d.pendientes}}</strong><span class="kpi__s">{{num d.completadas}} completadas · {{d.operarios}} operarios activos</span></div>
+</section>
+<div class="grid grid--2-1">
+  <section class="card"><h2>Botellas producidas por día</h2>{{{grafico}}}</section>
+  <section class="card"><header class="card__h"><h2>Pendientes de conformidad</h2></header>
+    {{#if pendientesLista.length}}<ul class="list">{{#each pendientesLista}}<li><a href="/planillas/{{id}}"><strong>{{cliente}}</strong><span class="muted">Módulo {{modulo}} · {{fecha fecha}}</span></a><span class="chip chip--warn">Falta conformidad</span></li>{{/each}}</ul>{{else}}<p class="empty">No hay planillas pendientes.</p>{{/if}}
+  </section>
+</div>
+<div class="grid grid--3">
+  <section class="card"><h2>Producción por módulo</h2>{{{porModulo}}}</section>
+  <section class="card"><h2>Producción por bodega</h2>{{{porBodega}}}</section>
+  <section class="card"><h2>Actividad reciente</h2>
+    <ul class="list list--act">{{#each d.actividad}}<li><a href="/planillas/{{id}}"><strong>{{id}} · {{cliente}}</strong><span class="muted">Módulo {{modulo}} · {{num botellas}} botellas · {{fechaHora creadoEn}}</span></a>{{#if (eq origen "tablet")}}<span class="chip chip--info">Tablet</span>{{/if}}</li>{{/each}}</ul>
+  </section>
+</div>
